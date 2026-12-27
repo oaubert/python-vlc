@@ -61,6 +61,8 @@ doc: $(VERSIONED_NAME)
 test_bindings: installed
 	PYTHONPATH=$(VERSIONED_PATH):$(PROJECT_ROOT) python3 tests/test_bindings.py
 	PYTHONPATH=$(DEV_PATH):$(PROJECT_ROOT) python3 tests/test_bindings.py
+	PYTHONPATH=$(VERSIONED_PATH):$(PROJECT_ROOT) python3 tests/test_video_chroma.py
+	PYTHONPATH=$(DEV_PATH):$(PROJECT_ROOT) python3 tests/test_video_chroma.py
 
 test_generator: installed
 	PYTHONPATH=$(VERSIONED_PATH):$(PROJECT_ROOT) python3 tests/test_generator.py

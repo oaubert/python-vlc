@@ -2360,10 +2360,19 @@ Defined symbols:
         docs = self.add_sphinx_cross_refs(pf.docs_in_sphinx_format())
 
         # return value and arg classes
-        types = ", ".join(
-            [self.class4(pf.type)]
-            + [self.class4(p.type, p.flags(pf.out)[0]) for p in pf.pars]
-        )
+        arg_classes = []
+        for p in pf.pars:
+            if (
+                pf.name == "libvlc_video_format_cb"
+                and p.name == "chroma"
+                and p.type == "char*"
+            ):
+                # Chroma points to a mutable four-byte identifier, not a C
+                # string. c_char_p would convert it to immutable Python bytes.
+                arg_classes.append("ctypes.POINTER(ctypes.c_char)")
+            else:
+                arg_classes.append(self.class4(p.type, p.flags(pf.out)[0]))
+        types = ", ".join([self.class4(pf.type)] + arg_classes)
 
         self.output(f"{indent}{name} = ctypes.CFUNCTYPE({types})")
         if docs:

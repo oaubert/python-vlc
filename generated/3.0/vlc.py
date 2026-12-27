@@ -5898,7 +5898,7 @@ clock, the display callback is invoked.
     VideoFormatCb = ctypes.CFUNCTYPE(
         ctypes.c_uint,
         ctypes.POINTER(ctypes.c_void_p),
-        ctypes.c_char_p,
+        ctypes.POINTER(ctypes.c_char),
         ctypes.POINTER(ctypes.c_uint),
         ctypes.POINTER(ctypes.c_uint),
         ctypes.POINTER(ctypes.c_uint),
